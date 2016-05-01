@@ -37,7 +37,7 @@ Example Response.
 ```
 
 ## Label Detection
-```smallltak
+```smalltalk
 cvImage := CloudVisionImage new. 
 cvImage url: 'https://avatars3.githubusercontent.com/u/5142851?v=3&s=460'.
 cvFeature := CloudVisionFeature labelDetection.
@@ -45,7 +45,7 @@ cvFeature maxResults: 5.
 imageRequest := CloudVisionAnnotateImageRequest new.
 imageRequest image: cvImage.
 imageRequest features: {cvFeature}.
-CloudVisionService new annotate: imageRequest.
+CloudVisionService new annotate: imageRequest. "print it"
 ```
 
 Example Response.
