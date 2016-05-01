@@ -1,0 +1,37 @@
+[https://cloud.google.com/vision](https://cloud.google.com/vision)
+
+## Installation
+
+```smalltalk
+Metacello new
+    baseline: 'GoogleAPI';
+    repository: 'github://newapplesho/google-api-smalltalk-client:v0.1/pharo-repository';
+    load.
+```
+
+##Set up an API key
+
+Create browser API key.
+https://cloud.google.com/vision/docs/auth-template/cloud-api-auth
+
+```smalltalk
+CloudVisionSettings default apiKey:'Your browser API key'.
+```
+
+## Optical Character Recognition
+
+```smalltalk
+cvImage := CloudVisionImage new. 
+cvImage url: 'http://pharo.org/web/files/pharo.png'.
+cvFeature := CloudVisionFeature textDetection.
+cvFeature maxResults: 5.
+imageRequest := CloudVisionAnnotateImageRequest new.
+imageRequest image: cvImage.
+imageRequest features: {cvFeature}.
+CloudVisionService new annotate: imageRequest. "print it"
+```
+
+Example Response.
+```json
+{"responses":[{"textAnnotations":[{"locale":"en","boundingPoly":{"vertices":[{"y":4},{"x":196,"y":4},{"x":196,"y":93},{"y":93}]},"description":"Seaside\nseaside*\n"},{"boundingPoly":{"vertices":[{"x":1,"y":52},{"x":150,"y":12},{"x":160,"y":52},{"x":12,"y":92}]},"description":"Seaside"},{"boundingPoly":{"vertices":[{"x":3,"y":22},{"x":162,"y":22},{"x":162,"y":93},{"x":3,"y":93}]},"description":"seaside"},{"boundingPoly":{"vertices":[{"x":162,"y":4},{"x":197,"y":4},{"x":197,"y":37},{"x":162,"y":37}]},"description":"*"}]}]}
+```
