@@ -22,7 +22,7 @@ CloudVisionSettings default apiKey:'Your browser API key'.
 
 ```smalltalk
 cvImage := CloudVisionImage new. 
-cvImage url: 'http://pharo.org/web/files/pharo.png'.
+cvImage url: 'http://www.seaside.st/files/3d/7g2rn53ickp4mxkfjn32kwgx8xpgmm/seaside-s.png'.
 cvFeature := CloudVisionFeature textDetection.
 cvFeature maxResults: 5.
 imageRequest := CloudVisionAnnotateImageRequest new.
