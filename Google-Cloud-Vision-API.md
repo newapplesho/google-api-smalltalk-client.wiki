@@ -9,7 +9,7 @@ Metacello new
     load.
 ```
 
-##Set up an API key
+## Set up an API key
 
 Create browser API key.
 https://cloud.google.com/vision/docs/auth-template/cloud-api-auth
